@@ -484,7 +484,7 @@ const PEN=(()=>{const c=document.createElement('canvas');c.width=c.height=64;con
 var SK=1;function lwk(L){return Math.min(1.5,Math.max(1,.55/L.s))}
 const cv=$('cv'),cg=cv.getContext('2d');let W=0,H=0,CD=1;
 const BLUE='#5d6fd3';
-const IMG={},POSE={};IDS.forEach(id=>{const im=new Image();im.src=`sprites/${id}_front.png`;IMG[id]=im;const pm=new Image();pm.src=`sprites/${id}_pose1.png`;POSE[id]=pm});let pStreak=0;
+const IMG={},POSE={};IDS.forEach(id=>{const im=new Image();im.src=`sprites/${id}_front.png`;IMG[id]=im;const pm=new Image();pm.src=`sprites/${id}_pose1.png?v=2`;POSE[id]=pm});let pStreak=0;
 const mem={};IDS.forEach((id,i)=>mem[id]={i,hop:0,spin:-1,wob:0,step:0,x:0,y:0,h:0,pose:0});window.__mem=mem;
 function react(id,kind){const m=mem[id];if(!m)return;if(kind==='hop')m.hop=1;if(kind==='spin'){m.spin=0;m.hop=1}if(kind==='miss')m.wob=1}
 // ペンライト (同時接続の人数ぶん、台の手前に並ぶ)
