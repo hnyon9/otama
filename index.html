@@ -553,7 +553,7 @@ function drawStatic(L){const c=document.createElement('canvas');c.width=Math.rou
   // 飾り
   // スピーカー
   [[28,312],[852,312]].forEach(([x,y])=>{rr(g,x,y,120,166,14);ink(g,'#f7b4d4',4,9);rr(g,x+12,y+12,96,142,8);ink(g,'#fde6f0',4);
-    [[x+60,y+48,26],[x+60,y+112,38]].forEach(c=>{g.beginPath();g.arc(c[0],c[1],c[2],0,7);ink(g,'#fffafc',4);drawSym(g,'okja',c[0],c[1],c[2]*.78,'#fff1a1',1,0)})});
+    [[x+60,y+52,29],[x+60,y+117,29]].forEach(c=>{g.beginPath();g.arc(c[0],c[1],c[2],0,7);ink(g,'#fffafc',4);drawSym(g,'okja',c[0],c[1],c[2]*.78,'#fff1a1',1,0)})});
   g.restore();return c}
 const SPOTS=[[92,118,1,0],[908,118,-1,1.9]];
 function spotAng(sp,t){return -sp[2]*(.62+Math.sin(t*1.15+sp[3])*.38)}
@@ -582,7 +582,7 @@ function drawArchLive(g,L,t,beat){g.save();g.translate(L.x0,L.y0);g.scale(L.s,L.
   if(logoC){const lw=300,lh=lw*logoC.height/logoC.width;g.drawImage(logoC,-lw/2,-lh/2+4+Math.sin(t*3)*2,lw,lh)}
   g.restore();g.restore()}
 function drawFront(g,L,t,beat){g.save();g.translate(L.x0,L.y0);g.scale(L.s,L.s);SK=lwk(L);
-  star(g,95,545,34,'#ffe57a',-.15,true);
+  star(g,98,545,42,'#ffe57a',-.15,true);
   if(oshi){const om=M[oshi];g.save();g.translate(880,548);g.rotate(-.06+Math.sin(t*4)*.03);g.font='900 26px "Zen Maru Gothic",sans-serif';const lab=om.jp+'推し';const tw=g.measureText(lab).width+70;rr(g,-tw/2,-26,tw,52,26);ink(g,om.col,4,9);drawSym(g,oshi,-tw/2+28,0,14,'#fff',1,0);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(lab,14,1);g.restore()}
   g.restore();}
 function drawMembers(g,L,t,dt,beat){const curl=lines[curLine];
