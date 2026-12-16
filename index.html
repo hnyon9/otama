@@ -432,7 +432,7 @@ function posterBG(){const w=innerWidth,h=innerHeight,c=document.createElement('c
   const blocks=[[[[0,0],[.4,0],[.22,.7],[0,.84]],'#bfe6f8','rgba(255,255,255,.75)'],[[[.4,0],[1,0],[1,.62],[.7,.5],[.22,.7]],'#fff6c9','rgba(255,214,120,.45)'],[[[0,.84],[.22,.7],[.7,.5],[1,.62],[1,1],[0,1]],'#fbe0ee','rgba(255,255,255,.7)']];
   blocks.forEach(([pts,col,dc])=>{P(pts);g.fillStyle=col;g.fill();g.save();P(pts);g.clip();g.fillStyle=dc;for(let y=0;y<h;y+=15)for(let x=((y/15)%2)*7.5;x<w;x+=15){g.beginPath();g.arc(x,y,2.4,0,7);g.fill()}g.restore()});
   g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=10;g.beginPath();g.moveTo(.4*w,0);g.lineTo(.22*w,.7*h);g.lineTo(.7*w,.5*h);g.lineTo(w,.62*h);g.stroke();
-  const u=Math.min(w,h)/16;const cl=(x,y,s2,col)=>{cloudPath(g,x,y,s2);g.lineJoin='round';g.lineWidth=16;g.strokeStyle='#fff';g.stroke();g.lineWidth=7;g.strokeStyle=PEN;g.stroke();g.fillStyle=col;g.fill()};
+  const ph=w<=820,u=Math.min(w,h)/(ph?22:16);const cl=(x,y,s2,col)=>{cloudPath(g,x,y,s2);g.lineJoin='round';g.lineWidth=ph?10:16;g.strokeStyle='#fff';g.stroke();g.lineWidth=ph?4.5:7;g.strokeStyle=PEN;g.stroke();g.fillStyle=col;g.fill()};
   cl(w*.02,h*.97,u*1.3,'#fff');cl(w*.98,h*.97,u*1.3,'#fff');
   [[.08,.16,'nari','#c9ecdd'],[.92,.16,'sooni','#bfe0fb']].forEach(f=>drawSym(g,f[2],w*f[0],h*f[1],u*.6,f[3],1,0));
   g.fillStyle='#5d6fd3';g.fillRect(0,0,w,12);for(let x=0,k=0;x<w;x+=13,k++){g.fillStyle=k%2?'#fff':'#5d6fd3';g.fillRect(x,12,13,13);g.fillStyle=k%2?'#5d6fd3':'#fff';g.fillRect(x,25,13,13)}g.fillStyle='#5d6fd3';g.fillRect(0,h-10,w,10);
@@ -518,8 +518,8 @@ function drawStatic(L){const c=document.createElement('canvas');c.width=Math.rou
   // 斜めの白い帯
   g.save();g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=(10)*SK;g.beginPath();g.moveTo(.46*W,0);g.lineTo(.3*W,.62*H);g.lineTo(.62*W,.56*H);g.lineTo(W,.7*H);g.stroke();g.restore();
   // 雲 (青フチ) と 花
-  const cloud=(x,y,s2,col)=>{g.save();cloudPath(g,x,y,s2);g.lineJoin='round';g.lineWidth=(16)*SK;g.strokeStyle='#fff';g.stroke();g.lineWidth=(7)*SK;g.strokeStyle=PEN;g.stroke();g.fillStyle=col;g.fill();g.restore()};
-  const u=Math.min(W,H)/18;
+  const cph=W<=820;const cloud=(x,y,s2,col)=>{g.save();cloudPath(g,x,y,s2);g.lineJoin='round';g.lineWidth=cph?10:16;g.strokeStyle='#fff';g.stroke();g.lineWidth=cph?4.5:7;g.strokeStyle=PEN;g.stroke();g.fillStyle=col;g.fill();g.restore()};
+  const u=Math.min(W,H)/(cph?28:18);
   cloud(W*.04,H*.5,u*1.1,'#fff');cloud(W*.97,H*.3,u*1.3,'#fff');cloud(W*.9,H*.92,u*1.2,'#fde0ec');cloud(W*.08,H*.95,u,'#d9efff');
   [[.13,.26,'sooni','#8fc9f5'],[.95,.12,'okja','#fde0ec'],[.03,.67,'nari','#c9ecdd']].forEach(f=>{drawSym(g,f[2],W*f[0],H*f[1],u*.8,f[3],1,0)});
   // 上の青い帯 + チェック
@@ -690,7 +690,7 @@ function drawHW(t,dt){
     g.fillStyle='#fff';g.beginPath();g.arc(0,0,r*1.25*(1+press[l]*.12),0,7);g.fill();g.lineWidth=3;g.strokeStyle=PEN;g.stroke();g.restore();
     drawSym(g,id,x,hitY,r*.95,on?SYM[id].cols[1]:SYM[id].cols[2],1,0);
     if(id===oshi){g.save();g.font='900 11px "Zen Maru Gothic",sans-serif';g.textAlign='center';g.textBaseline='middle';rr(g,x+r*.45,hitY-r*1.35,40,18,9);g.fillStyle='#f58fb8';g.fill();g.lineWidth=2;g.strokeStyle='#fff';g.stroke();g.fillStyle='#fff';g.fillText('推し',x+r*.45+20,hitY-r*1.35+9.5);g.restore()}
-    keycap(g,x,H-20,on?23:21,['L','D','R'][l],true)}
+    keycap(g,x,H-(innerWidth<=820?27:20),on?23:21,['L','D','R'][l],true)}
   // ノーツ
   const vis=[];for(let i=nextIdx;i<notes.length;i++){const n=notes[i];if(n.t-t>lead)break;if(n.st===2||n.st===3)continue;vis.push(n)}
   for(let i=vis.length-1;i>=0;i--){const n=vis[i];const d=Math.max(0,(n.t-t)/lead);const y=n.st===1?hitY:yOf(d),s=sc(y);
@@ -730,11 +730,11 @@ function drawLyrics(t){let i=-1;for(const l of lines)if(t>=showAt(l))i=l.i;
   const l=lines[i],nx0=lines[i+1];
   const lend=l&&!l.brk?l.w[l.w.length-1][2]+(l.t-l.t0):0;
   const gap=!l||l.brk||(t>lend+.9&&(!nx0||showAt(nx0)-(lend+.9)>.8));
-  if(gap!==humOn||(gap&&i!==curLine)){humOn=gap;if(gap){curLine=i;curWord=-2;const now=$('lnow');now.innerHTML='<span class="hum">♪</span><span class="hum">♪</span><span class="hum">♪</span>';now.classList.remove('bump');void now.offsetWidth;now.classList.add('bump');$('lkana').innerHTML='';$('lwho').innerHTML='';$('lsec').textContent=l?(l.brk?l.sec||'Dance Break':l.sec):'Intro';$('lnx').textContent=nx0?nx0.jp:'';return}else{curLine=-99}}
+  if(gap!==humOn||(gap&&i!==curLine)){humOn=gap;if(gap){curLine=i;curWord=-2;const now=$('lnow');now.innerHTML='<span class="hum">♪</span><span class="hum">♪</span><span class="hum">♪</span>';now.classList.remove('bump');void now.offsetWidth;now.classList.add('bump');$('lkana').innerHTML='';{const w=$('lwho');if(!w.innerHTML)w.innerHTML=rib('okja');w.style.visibility='hidden'}$('lsec').textContent=l?(l.brk?l.sec||'Dance Break':l.sec):'Intro';$('lnx').textContent=nx0?nx0.jp:'';return}else{curLine=-99}}
   if(gap)return;
   if(i!==curLine){curLine=i;curWord=-2;const nx=lines[i+1];
     if(!l){$('lsec').textContent='Intro';$('lwho').innerHTML='';$('lnow').textContent='';$('lkana').innerHTML='';$('lnx').textContent=nx?nx.jp:'';return}
-    $('lsec').textContent=l.sec;$('lwho').innerHTML=rib(l.who);
+    $('lsec').textContent=l.sec;$('lwho').innerHTML=rib(l.who);$('lwho').style.visibility='';
     const now=$('lnow');now.replaceChildren();
     now.classList.remove('bump');void now.offsetWidth;now.classList.add('bump');
     if(l.brk){now.textContent=l.jp}else l.w.forEach(w=>{const sp=document.createElement('span');sp.className='wd';sp.textContent=w[0];now.append(sp,' ')});
