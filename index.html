@@ -438,11 +438,11 @@ function letterLogo(text,size,opt){opt=opt||{};const chars=[...text];const S=siz
   shapes.forEach((o,i)=>dilate(g,pink[i],L+R+S*.05,pos[i][0],pos[i][1]));
   shapes.forEach((o,i)=>dilate(g,white[i],L+R,pos[i][0],pos[i][1]));
   const blueRaw=opt.open?shapes.map(o=>tint(o.raw,'#5d6fd3')):null;
-  shapes.forEach((o,i)=>{opt.open?dilate(g,blueRaw[i],L*.75,pos[i][0],pos[i][1]):dilate(g,blue[i],L,pos[i][0],pos[i][1]);g.drawImage(tint(o.raw||o,(opt.cols||LETTER_COLS)[i%(opt.cols||LETTER_COLS).length]),pos[i][0],pos[i][1])});
+  shapes.forEach((o,i)=>{opt.open?dilate(g,blueRaw[i],L*.75,pos[i][0],pos[i][1]):dilate(g,blue[i],L,pos[i][0],pos[i][1]);{const ci=tint(o.raw||o,(opt.cols||LETTER_COLS)[i%(opt.cols||LETTER_COLS).length]);if(opt.fat)dilate(g,ci,opt.fat*S,pos[i][0],pos[i][1]);g.drawImage(ci,pos[i][0],pos[i][1])}});
   return c}
 let logoC=null;
 function buildLetters(){logoC=letterLogo('オタマ',150,{flat:true,gap:1.02});const st=$('logoStart');st.replaceChildren();const im=new Image();im.src=logoC.toDataURL();im.alt='オタマ';im.onload=()=>typeof fitSheet=='function'&&fitSheet();st.append(im)}
-function endTitleLetters(txt){const el=$('endTitle');el.replaceChildren();const im=new Image();im.src=letterLogo(txt,110,{flat:true,gap:.98,cols:['#fff1a1','#f7a2c6','#c4ef7a','#a9d8f5','#ffc08a','#f7a2c6']}).toDataURL();im.alt=txt;el.append(im)}
+function endTitleLetters(txt){const el=$('endTitle');el.replaceChildren();const im=new Image();im.src=letterLogo(txt,110,{flat:true,fat:.014,gap:.98,cols:['#fff1a1','#f7a2c6','#c4ef7a','#a9d8f5','#ffc08a','#f7a2c6']}).toDataURL();im.alt=txt;el.append(im)}
 
 function posterBG(){const w=innerWidth,h=innerHeight,c=document.createElement('canvas'),d=Math.min(devicePixelRatio,2);c.width=w*d;c.height=h*d;const g=c.getContext('2d');g.scale(d,d);
   g.fillStyle='#fdfbff';g.fillRect(0,0,w,h);
