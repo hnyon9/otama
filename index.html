@@ -454,7 +454,7 @@ function goStart(){if(!oshi){const pk=$('picks');pk.classList.remove('nudge');vo
 $('again').addEventListener('click',()=>{$('end').hidden=true;startShow()});
 
 let score=0,combo=0,maxCombo=0,cnt={p:0,g:0,ok:0,m:0},nextIdx=0,myHits=0,heat=0;
-function startShow(){build();pStreak=0;IDS.forEach(id=>{mem[id].pose=-1;mem[id].q=0});score=0;combo=0;maxCombo=0;cnt={p:0,g:0,ok:0,m:0};nextIdx=0;heat=0;setScore(0);$('combo').textContent='';
+function startShow(){build();pStreak=0;IDS.forEach(id=>{mem[id].pose=-1;mem[id].carry=0});score=0;combo=0;maxCombo=0;cnt={p:0,g:0,ok:0,m:0};nextIdx=0;heat=0;setScore(0);$('combo').textContent='';
   $('hwwrap').hidden=false;{const ly=$('lyr');ly.hidden=false;ly.style.animation='none';void ly.offsetWidth;ly.style.animation=''}$('scorebox').hidden=false;resizeHW();playing=true;paused=false;$('pauseBtn').hidden=false;try{au.currentTime=0}catch(e){}tryPlay()}
 function tryPlay(){const p=au.play();if(p&&p.catch)p.catch(e=>showErr('audio play: '+(e&&e.name||e)))}
 function showErr(e){const d=$('errbox');d.hidden=false;d.textContent='ERROR: '+(e&&(e.message||e))}
@@ -486,6 +486,8 @@ const cv=$('cv'),cg=cv.getContext('2d');let W=0,H=0,CD=1;
 const BLUE='#5d6fd3';
 const IMG={},POSE={};IDS.forEach(id=>{const im=new Image();im.src=`sprites/${id}_front.png`;IMG[id]=im;const pm=new Image();pm.src=`sprites/${id}_pose1.png?v=2`;POSE[id]=pm});let pStreak=0;
 const mem={};IDS.forEach((id,i)=>mem[id]={i,hop:0,spin:-1,wob:0,step:0,x:0,y:0,h:0,pose:-1});window.__mem=mem;
+function jumpH(P){if(P<0||P>=.84)return 0;const u=P/.84;return 4*u*(1-u)*72}
+function jumpPose(m){if(m.pose<0){m.pose=0;m.carry=0;return}if(m.pose<.3)return;m.carry=jumpH(m.pose);m.pose=0}
 function react(id,kind){const m=mem[id];if(!m)return;if(kind==='hop')m.hop=1;if(kind==='spin'){m.spin=0;m.hop=1}if(kind==='miss')m.wob=1}
 // ペンライト (同時接続の人数ぶん、台の手前に並ぶ)
 const sticks=new Map();function placeStick(key,id,i){const s=sticks.get(key)||{flash:0};s.m=id;s.i=i;sticks.set(key,s);return s}function dropStick(key){sticks.delete(key)}function flashStick(key){const s=sticks.get(key);if(s)s.flash=1}
@@ -599,14 +601,14 @@ function drawFront(g,L,t,beat){g.save();g.translate(L.x0,L.y0);g.scale(L.s,L.s);
   if(oshi){const om=M[oshi];g.save();g.translate(880,548);g.rotate(-.06+Math.sin(t*4)*.03);g.font='900 26px "Zen Maru Gothic",sans-serif';const lab=om.jp+'推し';const tw=g.measureText(lab).width+70;stk(g,()=>rr(g,-tw/2,-26,tw,52,26),om.col,null,{rim:11,lw:0});drawSym(g,oshi,-tw/2+28,0,14,'#fff',1,0);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(lab,14,1);g.restore()}
   g.restore();}
 function drawMembers(g,L,t,dt,beat){const curl=lines[curLine];
-  IDS.forEach((id,i)=>{const m=mem[id];if(m.pose>=0){m.pose+=dt/.68;if(m.pose>=1){if(m.q){m.q=0;m.pose=0}else m.pose=-1}}const P=m.pose,air=P>=0&&P<.84;const im=(air&&POSE[id].complete&&POSE[id].naturalWidth)?POSE[id]:IMG[id];m.hop=Math.max(0,m.hop-dt*3);m.wob=Math.max(0,m.wob-dt*2);
+  IDS.forEach((id,i)=>{const m=mem[id];if(m.pose>=0){m.pose+=dt/.68;if(m.pose>=1)m.pose=-1}const P=m.pose,air=P>=0&&P<.84;const im=(air&&POSE[id].complete&&POSE[id].naturalWidth)?POSE[id]:IMG[id];m.hop=Math.max(0,m.hop-dt*3);m.wob=Math.max(0,m.wob-dt*2);
     const sing=playing&&curl&&(curl.who===id||curl.who==='all'||curl.who.split(',').includes(id));
     let dx=0,dy=0,rot=0,sx=1,sy=1;
     if(id==='nari'){const s=Math.sin(t*Math.PI/B/2+0);rot=s*.05;dx=s*6;dy=-Math.abs(s)*5}
     if(id==='okja'){const s=Math.sin(t*Math.PI/B/2+1.05);rot=s*.05;dx=s*6;dy=-Math.abs(s)*5}
     if(id==='sooni'){const s=Math.sin(t*Math.PI/B/2+2.1);rot=s*.05;dx=s*6;dy=-Math.abs(s)*5}
     dy-=Math.sin(m.hop*Math.PI)*42;
-    if(P>=0){const e=t=>1-Math.pow(1-t,2);if(P<.84){const u=P/.84;dy-=4*u*(1-u)*72;const st=Math.max(0,1-u*2.2);sy*=1+.07*st;sx*=1-.05*st}
+    if(P>=0){const e=t=>1-Math.pow(1-t,2);if(P<.84){const u=P/.84;dy-=4*u*(1-u)*72+(m.carry||0)*Math.max(0,1-u*2.5);const st=Math.max(0,1-u*2.2);sy*=1+.07*st;sx*=1-.05*st}
       else{const k=Math.sin((P-.84)/.16*Math.PI);sy*=1-.1*k;sx*=1+.07*k}}rot+=Math.sin(m.wob*14)*m.wob*.1;
     let fx2=1;if(m.spin>=0){m.spin+=dt*1.8;fx2=Math.cos(m.spin*Math.PI*2);if(m.spin>=1)m.spin=-1}
     const h=250*({nari:1,okja:.97,sooni:.9}[id]||1),x=L.x0+(290+i*210+dx)*L.s,y=L.y0+(500+m.step*22+dy)*L.s;m.x=x;m.y=y-h*L.s;m.h=h*L.s;
@@ -649,12 +651,12 @@ function holdTick(n){combo++;maxCombo=Math.max(maxCombo,combo);const mine=n.lane
   judge(n.q==='g'?'Great!':'Perfect!',n.q==='g'?'g':'p');if(mine)$('judge').insertAdjacentHTML('beforeend','<em class="ob">推し ×1.5</em>');
   const c=$('combo');c.innerHTML=combo>2?`<b>${combo}</b><span>COMBO</span>`:'';c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');
   spark(n.lane,'#fff1a1');const id=IDS[n.lane];if(mem[id])addFx(mem[id].x,mem[id].y-10,SYM[id].cols[1]);heat=Math.min(1,heat+.02)}
-function award(n,q){cnt[q]++;combo++;maxCombo=Math.max(maxCombo,combo);pStreak=q==='p'?pStreak+1:0;if(pStreak&&pStreak%5===0){(n.lane===-1?IDS:[IDS[n.lane]]).forEach(id=>{{const mm=mem[id];if(mm.pose<0)mm.pose=0;else mm.q=1}})}
+function award(n,q){cnt[q]++;combo++;maxCombo=Math.max(maxCombo,combo);pStreak=q==='p'?pStreak+1:0;if(pStreak&&pStreak%5===0){(n.lane===-1?IDS:[IDS[n.lane]]).forEach(id=>{jumpPose(mem[id])})}
   const mine=n.lane===-1||n.lane===M[oshi].lane;const base=q==='p'?100:q==='g'?70:40;score+=Math.round((base+Math.min(combo,50)*2)*(mine?1.5:1)*(n.end?1.5:1))*10;
   setScore(score);judge(q==='p'?'Perfect!':q==='g'?'Great!':'Good',q);if(n.lane===M[oshi].lane){const j=$('judge');j.insertAdjacentHTML('beforeend','<em class="ob">推し ×1.5</em>')}{const c=$('combo');c.innerHTML=combo>2?`<b>${combo}</b><span>COMBO</span>`:'';c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
   myHits++;flashStick('me');setPresence();heat=Math.min(1,heat+.05);
   if(n.lane===-1){spark(-1,'#ffd1e3');[0,1,2].forEach(l=>spark(l,SYM[IDS[l]].cols[2]))}else spark(n.lane,q==='p'?'#fff1a1':'#fff');
-  if(n.lane===-1){IDS.forEach(id=>{{const mm=mem[id];if(mm.pose<0)mm.pose=0;else mm.q=1};addFx(mem[id].x,mem[id].y-10,SYM[id].cols[1])});if(n.call&&/一度|더|셋|夢中/.test(n.call))burst(null,50)}
+  if(n.lane===-1){IDS.forEach(id=>{jumpPose(mem[id]);addFx(mem[id].x,mem[id].y-10,SYM[id].cols[1])});if(n.call&&/一度|더|셋|夢中/.test(n.call))burst(null,50)}
   else{const id=IDS[n.lane];react(id,n.named?'spin':'hop');addFx(mem[id].x,mem[id].y-10,SYM[id].cols[1]);if(n.named)burst(M[id].col,45,mem[id].x)}}
 function miss(n,txt){cnt.m++;combo=0;pStreak=0;$('combo').textContent='';judge('Miss','m');const id=n.lane===-1?null:IDS[n.lane];if(id)react(id,'miss')}
 const _jc=0;const JCOL={p:'#ffd84d',g:'#f58fb8',ok:'#7fd3b6',m:'#b9bfe6'};let jT=0;function judge(t,q){const j=$('judge');j.textContent=t;j.style.color=JCOL[q]||'#fff';j.classList.remove('bump');void j.offsetWidth;j.classList.add('bump');jT=performance.now()}
