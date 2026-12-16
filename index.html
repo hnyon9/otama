@@ -442,7 +442,7 @@ function letterLogo(text,size,opt){opt=opt||{};const chars=[...text];const S=siz
   return c}
 let logoC=null;
 function buildLetters(){logoC=letterLogo('オタマ',150,{flat:true,gap:1.02});const st=$('logoStart');st.replaceChildren();const im=new Image();im.src=logoC.toDataURL();im.alt='オタマ';im.onload=()=>typeof fitSheet=='function'&&fitSheet();st.append(im)}
-function endTitleLetters(txt){const el=$('endTitle');el.replaceChildren();const im=new Image();im.src=letterLogo(txt,110,{flat:true,fat:.014,gap:.98,cols:['#fff1a1','#f7a2c6','#c4ef7a','#a9d8f5','#ffc08a','#f7a2c6']}).toDataURL();im.alt=txt;el.append(im)}
+function endTitleLetters(txt){const el=$('endTitle');el.replaceChildren();const im=new Image();im.src=letterLogo(txt,110,{flat:true,gap:.98,cols:['#fff1a1','#f7a2c6','#c4ef7a','#a9d8f5','#ffc08a','#f7a2c6']}).toDataURL();im.alt=txt;el.append(im)}
 
 function posterBG(){const w=innerWidth,h=innerHeight,c=document.createElement('canvas'),d=Math.min(devicePixelRatio,2);c.width=w*d;c.height=h*d;const g=c.getContext('2d');g.scale(d,d);
   g.fillStyle='#fdfbff';g.fillRect(0,0,w,h);
