@@ -420,7 +420,7 @@ function dilate(g,img,r,dx,dy){const n=28;for(let k=0;k<n;k++){const a=k/n*Math.
 function letterLogo(text,size,opt){opt=opt||{};const chars=[...text];const S=size,pad=Math.round(S*.35),cw=Math.round(S*1.35),ch=Math.round(S*1.5);
   const gap=S*(opt.gap||.95),W=Math.round(gap*(chars.length-1)+cw+pad*2),H=ch+pad*2;
   const tilt=[-8,4,-5,6,-4,5],bob=[8,-10,6,-6,9,-8];
-  const shapes=chars.map((c,i)=>{const o=document.createElement('canvas');o.width=cw;o.height=ch;const g=o.getContext('2d');g.font=`${S}px "Mochiy Pop One","Jua",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=S*.06;g.strokeStyle='#000';g.fillStyle='#000';
+  const shapes=chars.map((c,i)=>{const o=document.createElement('canvas');o.width=cw;o.height=ch;const g=o.getContext('2d');g.font=`${S}px "Mochiy Pop One","Jua",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=S*((opt.thin&&opt.thin.includes(c))?.012:.06);g.strokeStyle='#000';g.fillStyle='#000';
       g.translate(cw/2,ch/2);g.rotate((opt.flat?0:tilt[i%6])*Math.PI/180);g.strokeText(c,0,0);g.fillText(c,0,0);
       // 穴埋め: 外側から塗りつぶせない透明部分を埋める
       const id=g.getImageData(0,0,cw,ch),a=id.data,seen=new Uint8Array(cw*ch),st=[];
@@ -442,7 +442,7 @@ function letterLogo(text,size,opt){opt=opt||{};const chars=[...text];const S=siz
   return c}
 let logoC=null;
 function buildLetters(){logoC=letterLogo('オタマ',150,{flat:true,gap:1.02});const st=$('logoStart');st.replaceChildren();const im=new Image();im.src=logoC.toDataURL();im.alt='オタマ';im.onload=()=>typeof fitSheet=='function'&&fitSheet();st.append(im)}
-function endTitleLetters(txt){const el=$('endTitle');el.replaceChildren();const im=new Image();im.src=letterLogo(txt,110,{flat:true,gap:.98,cols:['#fff1a1','#f7a2c6','#c4ef7a','#a9d8f5','#ffc08a','#f7a2c6']}).toDataURL();im.alt=txt;el.append(im)}
+function endTitleLetters(txt){const el=$('endTitle');el.replaceChildren();const im=new Image();im.src=letterLogo(txt,110,{flat:true,thin:'あ',gap:.98,cols:['#fff1a1','#f7a2c6','#c4ef7a','#a9d8f5','#ffc08a','#f7a2c6']}).toDataURL();im.alt=txt;el.append(im)}
 
 function posterBG(){const w=innerWidth,h=innerHeight,c=document.createElement('canvas'),d=Math.min(devicePixelRatio,2);c.width=w*d;c.height=h*d;const g=c.getContext('2d');g.scale(d,d);
   g.fillStyle='#fdfbff';g.fillRect(0,0,w,h);
