@@ -442,7 +442,7 @@ function letterLogo(text,size,opt){opt=opt||{};const chars=[...text];const S=siz
   return c}
 let logoC=null;
 function buildLetters(){logoC=letterLogo('オタマ',150,{flat:true,gap:1.02});const st=$('logoStart');st.replaceChildren();const im=new Image();im.src=logoC.toDataURL();im.alt='オタマ';im.onload=()=>typeof fitSheet=='function'&&fitSheet();st.append(im)}
-function endTitleLetters(txt){const el=$('endTitle');el.replaceChildren();const im=new Image();im.src=letterLogo(txt,110,{flat:true,open:true,gap:.98,cols:['#fff1a1','#f7a2c6','#c4ef7a','#a9d8f5','#ffc08a','#f7a2c6']}).toDataURL();im.alt=txt;el.append(im)}
+function endTitleLetters(txt){const el=$('endTitle');el.replaceChildren();const im=new Image();im.src=letterLogo(txt,110,{flat:true,gap:.98,cols:['#fff1a1','#f7a2c6','#c4ef7a','#a9d8f5','#ffc08a','#f7a2c6']}).toDataURL();im.alt=txt;el.append(im)}
 
 function posterBG(){const w=innerWidth,h=innerHeight,c=document.createElement('canvas'),d=Math.min(devicePixelRatio,2);c.width=w*d;c.height=h*d;const g=c.getContext('2d');g.scale(d,d);
   g.fillStyle='#fdfbff';g.fillRect(0,0,w,h);
@@ -505,7 +505,7 @@ var SK=1;function lwk(L){return Math.min(1.5,Math.max(1,.55/L.s))}
 const cv=$('cv'),cg=cv.getContext('2d');let W=0,H=0,CD=1;
 const BLUE='#5d6fd3';
 const IMG={},POSE={};IDS.forEach(id=>{const im=new Image();im.src=`sprites/${id}_front.png`;IMG[id]=im;const pm=new Image();pm.src=`sprites/${id}_pose1.png?v=2`;POSE[id]=pm});let pStreak=0;
-const mem={};IDS.forEach((id,i)=>mem[id]={i,hop:0,spin:-1,wob:0,step:0,x:0,y:0,h:0,pose:-1});window.__mem=mem;
+const mem={};IDS.forEach((id,i)=>mem[id]={i,hop:0,spin:-1,wob:0,step:0,x:0,y:0,h:0,pose:-1});window.__mem=mem;window.__game={get notes(){return notes},get playing(){return playing}};
 function jumpH(P){if(P<0||P>=.84)return 0;const u=P/.84;return 4*u*(1-u)*72}
 function jumpPose(m){if(m.pose<0){m.pose=0;m.carry=0;return}if(m.pose<.3)return;m.carry=jumpH(m.pose);m.pose=0}
 function react(id,kind){const m=mem[id];if(!m)return;if(kind==='hop')m.hop=1;if(kind==='spin'){m.spin=0;m.hop=1}if(kind==='miss')m.wob=1}
