@@ -655,7 +655,7 @@ function award(n,q){cnt[q]++;combo++;maxCombo=Math.max(maxCombo,combo);pStreak=q
   setScore(score);judge(q==='p'?'Perfect!':q==='g'?'Great!':'Good',q);if(n.lane===M[oshi].lane){const j=$('judge');j.insertAdjacentHTML('beforeend','<em class="ob">推し ×1.5</em>')}{const c=$('combo');c.innerHTML=combo>2?`<b>${combo}</b><span>COMBO</span>`:'';c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
   myHits++;flashStick('me');setPresence();heat=Math.min(1,heat+.05);
   if(n.lane===-1){spark(-1,'#ffd1e3');[0,1,2].forEach(l=>spark(l,SYM[IDS[l]].cols[2]))}else spark(n.lane,q==='p'?'#fff1a1':'#fff');
-  if(n.lane===-1){IDS.forEach(id=>{react(id,'hop');addFx(mem[id].x,mem[id].y-10,SYM[id].cols[1])});if(n.call&&/一度|더|셋|夢中/.test(n.call))burst(null,50)}
+  if(n.lane===-1){IDS.forEach(id=>{if(mem[id].pose<0)mem[id].pose=0;addFx(mem[id].x,mem[id].y-10,SYM[id].cols[1])});if(n.call&&/一度|더|셋|夢中/.test(n.call))burst(null,50)}
   else{const id=IDS[n.lane];react(id,n.named?'spin':'hop');addFx(mem[id].x,mem[id].y-10,SYM[id].cols[1]);if(n.named)burst(M[id].col,45,mem[id].x)}}
 function miss(n,txt){cnt.m++;combo=0;pStreak=0;$('combo').textContent='';judge('Miss','m');const id=n.lane===-1?null:IDS[n.lane];if(id)react(id,'miss')}
 const _jc=0;const JCOL={p:'#ffd84d',g:'#f58fb8',ok:'#7fd3b6',m:'#b9bfe6'};let jT=0;function judge(t,q){const j=$('judge');j.textContent=t;j.style.color=JCOL[q]||'#fff';j.classList.remove('bump');void j.offsetWidth;j.classList.add('bump');jT=performance.now()}
