@@ -529,7 +529,7 @@ function drawStatic(L){const c=document.createElement('canvas');c.width=Math.rou
   poly(A,'#bfe6f8');poly(Bq,'#fff6c9');poly(Cq,'#fbe0ee');
   dots(A,'rgba(255,255,255,.75)',2.6,16);dots(Bq,'rgba(255,214,120,.45)',2.4,14);dots(Cq,'rgba(255,255,255,.7)',2.4,15);
   // 斜めの白い帯
-  g.save();g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=(10)*SK;g.beginPath();g.moveTo(.46*W,0);g.lineTo(.3*W,.62*H);g.lineTo(.62*W,.56*H);g.lineTo(W,.7*H);g.stroke();g.restore();
+  g.save();g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=(10)*SK;g.beginPath();g.moveTo(.46*W,0);g.lineTo(.3*W,.62*H);g.lineTo(.62*W,.56*H);g.lineTo(W,.7*H);g.moveTo(0,.78*H);g.lineTo(.3*W,.62*H);g.stroke();g.restore();
   // 雲 (青フチ) と 花
   const cph=W<=820;const cloud=(x,y,s2,col)=>{g.save();cloudPath(g,x,y,s2);g.lineJoin='round';g.lineWidth=cph?10:16;g.strokeStyle='#fff';g.stroke();g.lineWidth=cph?4.5:7;g.strokeStyle=PEN;g.stroke();g.fillStyle=col;g.fill();g.restore()};
   const u=Math.min(W,H)/(cph?28:18);
