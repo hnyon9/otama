@@ -600,7 +600,7 @@ function drawStatic(L){const c=document.createElement('canvas');c.width=Math.rou
   [[28,312],[852,312]].forEach(([x,y])=>{rr(g,x,y,120,166,14);ink(g,'#f7b4d4',4,9);rr(g,x+12,y+12,96,142,8);g.fillStyle='#fde6f0';g.fill();g.lineWidth=4*SK;g.strokeStyle='#F6A2C5';g.lineJoin='round';g.stroke();
     });
   g.restore();return c}
-const SPOTS=[[92,118,1,0],[908,118,-1,1.9]];
+const SPOTS=[[92,-40,1,0],[908,-40,-1,1.9]];
 function spotAng(sp,t){return -sp[2]*(.62+Math.sin(t*1.15+sp[3])*.38)}
 function drawBeams(g,L,t,beat){g.save();g.translate(L.x0,L.y0);g.scale(L.s,L.s);SK=lwk(L);
   SPOTS.forEach(sp=>{const a=spotAng(sp,t),dx=-Math.sin(a),dy=Math.cos(a),px=dy,py=-dx;// 光の向き・口の横方向
@@ -620,19 +620,7 @@ function drawArchLive(g,L,t,beat){g.save();g.translate(L.x0,L.y0);g.scale(L.s,L.
   // スピーカーの花: 拍に合わせて脈打つ
   {const k=1+beat*.08;[[28,312],[852,312]].forEach(([x,y])=>[[x+60,y+52],[x+60,y+117]].forEach(c=>drawSym(g,'okja',c[0],c[1],29*.95*k,'#f892bf',.5,0)))}
   // スポットライト (本体のみ・ビームは drawBeams)
-  SPOTS.forEach(sp=>{const a=spotAng(sp,t);g.save();g.translate(sp[0],sp[1]);g.lineJoin='round';g.lineCap='round';
-    g.rotate(a);
-    // 本体: 後ろが丸く前に向かって広がる一体シルエット (回転軸 = 原点)
-    const body=()=>{g.beginPath();g.moveTo(-14,-22);g.quadraticCurveTo(-14,-34,0,-34);g.quadraticCurveTo(14,-34,14,-22);g.lineTo(19,16);g.quadraticCurveTo(28,19,28,27);g.quadraticCurveTo(28,32,22,32);g.lineTo(-22,32);g.quadraticCurveTo(-28,32,-28,27);g.quadraticCurveTo(-28,19,-19,16);g.closePath()};
-    body();ink(g,'#f7a8cf',4,8);
-    g.save();body();g.clip();g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.moveTo(-9,-28);g.lineTo(-4,-28);g.lineTo(-9,24);g.lineTo(-15,24);g.closePath();g.fill();g.restore();
-    g.beginPath();g.ellipse(0,31,23,6,0,0,7);g.save();g.shadowColor='#fff6b0';g.shadowBlur=14+beat*12;g.fillStyle='#fff6b8';g.fill();g.restore();g.lineWidth=3*SK;g.strokeStyle=PEN;g.stroke();
-    g.rotate(-a);
-    // 吊り金具: 天井の留め具 → まっすぐ下りるアーム → 本体の側面の軸 (手前側だけ見える)
-    rr(g,-12,-70,24,9,4.5);ink(g,'#f28dbd',3,6);
-    g.beginPath();g.moveTo(0,-62);g.lineTo(0,0);g.strokeStyle='#fff';g.lineWidth=12*SK;g.lineCap='round';g.stroke();g.strokeStyle=PEN;g.lineWidth=8*SK;g.stroke();g.strokeStyle='#f28dbd';g.lineWidth=3.5*SK;g.stroke();
-    g.beginPath();g.arc(0,0,6.5,0,7);ink(g,'#fff',3);
-    g.restore()});
+  // スポットライト本体は描かない (光だけ上から)
   // 雲の看板
   g.save();g.translate(500,72);stk(g,()=>cloudPath(g,0,0,58),'#eef3ff','#7d97e3',{rim:16,lw:4,sx:3,sy:6,under:true});
   const L3=['オ','タ','マ'],C=['#c4ef7a','#f7a2c6','#fff1a1'];g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
