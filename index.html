@@ -621,19 +621,17 @@ function drawArchLive(g,L,t,beat){g.save();g.translate(L.x0,L.y0);g.scale(L.s,L.
   {[[28,312],[852,312]].forEach(([x,y])=>[[x+60,y+52],[x+60,y+117]].forEach(c=>drawSym(g,'okja',c[0],c[1],29*.95,'#f892bf',.5,0)))}
   // スポットライト (本体のみ・ビームは drawBeams)
   SPOTS.forEach(sp=>{const a=spotAng(sp,t);g.save();g.translate(sp[0],sp[1]);g.lineJoin='round';g.lineCap='round';
-    // 吊り金具 (回転しない): 上のステム + 半円のヨーク
-    g.beginPath();g.moveTo(0,-62);g.lineTo(0,-34);g.moveTo(-33,0);g.arc(0,0,33,Math.PI,0);
-    g.strokeStyle='#fff';g.lineWidth=13*SK;g.stroke();g.strokeStyle=PEN;g.lineWidth=9*SK;g.stroke();g.strokeStyle='#f28dbd';g.lineWidth=4.5*SK;g.stroke();
     g.rotate(a);
-    // 本体: 後ろが丸く前に向かって広がる一体シルエット
+    // 本体: 後ろが丸く前に向かって広がる一体シルエット (回転軸 = 原点)
     const body=()=>{g.beginPath();g.moveTo(-14,-22);g.quadraticCurveTo(-14,-34,0,-34);g.quadraticCurveTo(14,-34,14,-22);g.lineTo(19,16);g.quadraticCurveTo(28,19,28,27);g.quadraticCurveTo(28,32,22,32);g.lineTo(-22,32);g.quadraticCurveTo(-28,32,-28,27);g.quadraticCurveTo(-28,19,-19,16);g.closePath()};
     body();ink(g,'#f7a8cf',4,8);
-    g.save();body();g.clip();g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.moveTo(-9,-28);g.lineTo(-4,-28);g.lineTo(-9,24);g.lineTo(-15,24);g.closePath();g.fill();
-    g.strokeStyle='rgba(93,111,211,.35)';g.lineWidth=2*SK;[-14,-6].forEach(y=>{g.beginPath();g.moveTo(-10,y);g.lineTo(10,y);g.stroke()});g.restore();
-    // 前面のレンズ
+    g.save();body();g.clip();g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.moveTo(-9,-28);g.lineTo(-4,-28);g.lineTo(-9,24);g.lineTo(-15,24);g.closePath();g.fill();g.restore();
     g.beginPath();g.ellipse(0,31,23,6,0,0,7);g.save();g.shadowColor='#fff6b0';g.shadowBlur=14+beat*12;g.fillStyle='#fff6b8';g.fill();g.restore();g.lineWidth=3*SK;g.strokeStyle=PEN;g.stroke();
-    // 軸のピン
-    [-33,33].forEach(x=>{g.save();g.rotate(-a);g.beginPath();g.arc(x,0,5.5,0,7);g.restore();ink(g,'#fff',3)});
+    g.rotate(-a);
+    // 吊り金具: 天井の留め具 → まっすぐ下りるアーム → 本体の側面の軸 (手前側だけ見える)
+    rr(g,-12,-70,24,9,4.5);ink(g,'#f28dbd',3,6);
+    g.beginPath();g.moveTo(0,-62);g.lineTo(0,0);g.strokeStyle='#fff';g.lineWidth=12*SK;g.lineCap='round';g.stroke();g.strokeStyle=PEN;g.lineWidth=8*SK;g.stroke();g.strokeStyle='#f28dbd';g.lineWidth=3.5*SK;g.stroke();
+    g.beginPath();g.arc(0,0,6.5,0,7);ink(g,'#fff',3);
     g.restore()});
   // 雲の看板
   g.save();g.translate(500,72);stk(g,()=>cloudPath(g,0,0,58),'#eef3ff','#7d97e3',{rim:16,lw:4,sx:3,sy:6,under:true});
