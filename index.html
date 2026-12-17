@@ -643,7 +643,7 @@ function drawMembers(g,L,t,dt,beat){const curl=lines[curLine];
     let fx2=1;if(m.spin>=0){m.spin+=dt*1.8;fx2=Math.cos(m.spin*Math.PI*2);if(m.spin>=1)m.spin=-1}
     const h=250*({nari:1,okja:.97,sooni:.9}[id]||1),x=L.x0+(290+i*210+dx)*L.s,y=L.y0+(500+m.step*22+dy)*L.s;m.x=x;m.y=y-h*L.s;m.h=h*L.s;
     // スポットの床の光
-    if(sing){g.fillStyle='rgba(255,250,210,.6)';g.beginPath();g.ellipse(x,L.y0+(505+m.step*22)*L.s,85*L.s,20*L.s,0,0,7);g.fill()}
+    
     g.fillStyle='rgba(93,111,211,.2)';g.beginPath();g.ellipse(x,L.y0+(503+m.step*22)*L.s,70*L.s,12*L.s,0,0,7);g.fill();
     if(im.complete&&im.naturalWidth){const hh=h*L.s*(im===POSE[id]?({nari:1.08,okja:1,sooni:1.13}[id]):1),w=hh*im.naturalWidth/im.naturalHeight;g.save();g.translate(x,y);g.rotate(rot);g.scale(sx*fx2,sy);
       // アクリルの白フチ風: 白い影を重ねる
