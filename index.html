@@ -588,7 +588,7 @@ function drawStatic(L){const c=document.createElement('canvas');c.width=Math.rou
   // 飾り
   // スピーカー
   [[28,312],[852,312]].forEach(([x,y])=>{rr(g,x,y,120,166,14);ink(g,'#f7b4d4',4,9);rr(g,x+12,y+12,96,142,8);ink(g,'#fde6f0',4);
-    [[x+60,y+52,29],[x+60,y+117,29]].forEach(c=>{g.beginPath();g.arc(c[0],c[1],c[2],0,7);g.fillStyle='#fffafc';g.fill();g.lineWidth=4*SK;g.strokeStyle='#F6A2C5';g.stroke();drawSym(g,'okja',c[0],c[1],c[2]*.78,'#f892bf',1,0)})});
+    [[x+60,y+52,29],[x+60,y+117,29]].forEach(c=>{g.beginPath();g.arc(c[0],c[1],c[2],0,7);g.fillStyle='#f892bf';g.fill();g.lineWidth=4*SK;g.strokeStyle='#F6A2C5';g.stroke();drawSym(g,'okja',c[0],c[1],c[2]*.78,'#fde0ec',1,0)})});
   g.restore();return c}
 const SPOTS=[[92,118,1,0],[908,118,-1,1.9]];
 function spotAng(sp,t){return -sp[2]*(.62+Math.sin(t*1.15+sp[3])*.38)}
