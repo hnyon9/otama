@@ -680,8 +680,8 @@ function award(n,q){cnt[q]++;combo++;maxCombo=Math.max(maxCombo,combo);pStreak=q
   else{const id=IDS[n.lane];react(id,n.named?'spin':'hop');addFx(mem[id].x,mem[id].y-10,SYM[id].cols[1]);if(n.named)burst(M[id].col,45,mem[id].x)}}
 function miss(n,txt){cnt.m++;combo=0;pStreak=0;$('combo').textContent='';judge('Miss','m');const id=n.lane===-1?null:IDS[n.lane];if(id)react(id,'miss')}
 const _jc=0;const JCOL={p:'#ffd84d',g:'#f58fb8',ok:'#7fd3b6',m:'#b9bfe6'};let jT=0;function judge(t,q){const j=$('judge');j.textContent=t;j.style.color=JCOL[q]||'#fff';j.classList.remove('bump');void j.offsetWidth;j.classList.add('bump');jT=performance.now()}
-const KEYS={ArrowLeft:0,ArrowDown:1,ArrowRight:2};
-const laneOf=e=>{if(e.code in KEYS)return KEYS[e.code];if(e.key in KEYS)return KEYS[e.key];const k={37:0,40:1,39:2}[e.keyCode||e.which];return k==null?-1:k};const kDown=new Set();
+const KEYS={ArrowLeft:0,ArrowDown:1,ArrowRight:2,KeyS:0,KeyD:1,KeyF:2,KeyJ:0,KeyK:1,KeyL:2,s:0,d:1,f:2,j:0,k:1,l:2,S:0,D:1,F:2,J:0,K:1,L:2};
+const laneOf=e=>{if(e.code in KEYS)return KEYS[e.code];if(e.key in KEYS)return KEYS[e.key];const k={37:0,40:1,39:2,83:0,68:1,70:2,74:0,75:1,76:2}[e.keyCode||e.which];return k==null?-1:k};const kDown=new Set();
 addEventListener('keydown',e=>{const l=laneOf(e);if(l<0)return;e.preventDefault();if(kDown.has(l))return;kDown.add(l);laneHit(l)});
 addEventListener('keyup',e=>{const l=laneOf(e);if(l<0)return;kDown.delete(l);laneUp(l)});
 addEventListener('blur',()=>{kDown.forEach(l=>laneUp(l));kDown.clear()});
