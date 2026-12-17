@@ -578,7 +578,7 @@ function drawStatic(L){const c=document.createElement('canvas');c.width=Math.rou
   // 床: ピンクのチェック (半楕円)
   g.save();g.beginPath();g.moveTo(20,470);g.ellipse(500,470,480,125,0,Math.PI,0,true);g.closePath();g.clip();
   const RW=[0,16,34,55,79,106,136];for(let r=0;r<6;r++){const y0=470+RW[r],y1=470+RW[r+1];for(let k=-9;k<9;k++){const sp=(y)=>1+(y-470)/125*.6;const xa=500+k*60*sp(y0),xb=500+(k+1)*60*sp(y0),xc=500+(k+1)*60*sp(y1),xd=500+k*60*sp(y1);g.beginPath();g.moveTo(xa,y0);g.lineTo(xb,y0);g.lineTo(xc,y1);g.lineTo(xd,y1);g.closePath();g.fillStyle=(r+k)%2?'#fff':'#f9c3db';g.fill()}}
-  g.restore();g.beginPath();g.moveTo(20,470);g.ellipse(500,470,480,125,0,Math.PI,0,true);g.closePath();g.lineWidth=(4)*SK;g.strokeStyle=PEN;g.stroke();
+  g.restore();g.beginPath();g.moveTo(20,470);g.ellipse(500,470,480,125,0,Math.PI,0,true);g.closePath();g.lineWidth=(4)*SK;g.strokeStyle='#F6A2C5';g.stroke();
   // アーチ: 青チェック (柱は床の上に立つ)
   const AB=470;
   const arch=(inset,keep)=>{if(!keep)g.beginPath();g.moveTo(500-330+inset,AB);g.lineTo(500-330+inset,250);g.ellipse(500,250,330-inset,190-inset,0,Math.PI,0);g.lineTo(500+330-inset,AB);g.closePath()};
