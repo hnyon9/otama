@@ -602,10 +602,10 @@ function drawStatic(L){const c=document.createElement('canvas');c.width=Math.rou
   g.restore();return c}
 const SPOTS=[[92,-40,1,0],[908,-40,-1,1.9]];
 function spotAng(sp,t){return -sp[2]*(.62+Math.sin(t*1.15+sp[3])*.38)}
-function drawBeams(g,L,t,beat){g.save();g.translate(L.x0,L.y0);g.scale(L.s,L.s);SK=lwk(L);
+function drawBeams(g,L,t,beat){g.save();g.translate(L.x0,L.y0);g.scale(L.s,L.s);SK=lwk(L);const topY=(40-L.y0)/L.s;g.beginPath();g.rect(-1e4,topY,2e4,2e4);g.clip();
   SPOTS.forEach(sp=>{const a=spotAng(sp,t),dx=-Math.sin(a),dy=Math.cos(a),px=dy,py=-dx;// 光の向き・口の横方向
-    const mx=sp[0]+dx*36,my=sp[1]+dy*36,len=(505-my)/dy;
-    [[1.0,.28,0],[.72,.2,.12],[.48,.13,.24]].forEach(([wk,spread,al])=>{const hw0=36*wk,hw1=hw0+len*Math.tan(spread);
+    const mx=sp[0],my=topY,len=(505-my)/dy;
+    [[1.0,.28,0],[.72,.2,.12],[.48,.13,.24]].forEach(([wk,spread,al])=>{const hw0=8*wk,hw1=hw0+len*Math.tan(spread);
       const ex=mx+dx*len,ey=my+dy*len;const gr=g.createLinearGradient(mx,my,ex,ey);gr.addColorStop(0,`rgba(255,251,214,${.34+al})`);gr.addColorStop(.55,`rgba(255,251,222,${.14+al*.6})`);gr.addColorStop(1,'rgba(255,251,230,0)');
       g.fillStyle=gr;g.globalAlpha=.4+beat*.18;g.beginPath();g.moveTo(mx+px*hw0,my+py*hw0);g.lineTo(ex+px*hw1,ey+py*hw1);g.lineTo(ex-px*hw1,ey-py*hw1);g.lineTo(mx-px*hw0,my-py*hw0);g.closePath();g.fill()});
     const fx=mx+dx*len,fy=505,pr=60+len*.2;const pool=g.createRadialGradient(fx,fy,0,fx,fy,pr);pool.addColorStop(0,'rgba(255,250,215,.55)');pool.addColorStop(1,'rgba(255,250,215,0)');g.globalAlpha=.8+beat*.2;g.fillStyle=pool;g.beginPath();g.ellipse(fx,fy,pr,pr*.25,0,0,7);g.fill()});
