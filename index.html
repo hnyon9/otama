@@ -597,7 +597,7 @@ function drawStatic(L){const c=document.createElement('canvas');c.width=Math.rou
   [500-330+24,500+330-24].forEach(cx=>{rr(g,cx-30,AB-26,60,30,10);g.fillStyle='#f28dbd';g.fill();pen();rr(g,cx-24,AB-22,48,7,3.5);g.fillStyle='rgba(255,255,255,.45)';g.fill()});
   // 飾り
   // スピーカー
-  [[28,312],[852,312]].forEach(([x,y])=>{rr(g,x,y,120,166,14);ink(g,'#f7b4d4',4,9);rr(g,x+12,y+12,96,142,8);ink(g,'#fde6f0',4);
+  [[28,312],[852,312]].forEach(([x,y])=>{rr(g,x,y,120,166,14);ink(g,'#f7b4d4',4,9);rr(g,x+12,y+12,96,142,8);g.fillStyle='#fde6f0';g.fill();g.lineWidth=4*SK;g.strokeStyle='#F6A2C5';g.lineJoin='round';g.stroke();
     });
   g.restore();return c}
 const SPOTS=[[92,118,1,0],[908,118,-1,1.9]];
@@ -618,11 +618,23 @@ function drawArchLive(g,L,t,beat){g.save();g.translate(L.x0,L.y0);g.scale(L.s,L.
   const k0=Math.floor(t/B);
   window.__BULBS.forEach(([x,y],k)=>{const on=playing?((k+k0)%3===0):k%2===0;g.save();if(on){g.shadowColor='#fff3a6';g.shadowBlur=16+beat*10}g.beginPath();g.arc(x,y,8.5,0,7);g.fillStyle=on?'#fff3a6':'#fff9d8';g.fill();g.lineWidth=4*SK;g.strokeStyle='#F6A2C5';g.stroke();g.restore();g.beginPath();g.arc(x-2.6,y-2.6,2.2,0,7);g.fillStyle='rgba(255,255,255,.95)';g.fill()});
   // スピーカーの花: 拍に合わせて脈打つ
-  {const k=1+beat*.16;[[28,312],[852,312]].forEach(([x,y])=>[[x+60,y+52],[x+60,y+117]].forEach(c=>drawSym(g,'okja',c[0],c[1],29*.95*k,'#f892bf',1,0)))}
+  {[[28,312],[852,312]].forEach(([x,y])=>[[x+60,y+52],[x+60,y+117]].forEach(c=>drawSym(g,'okja',c[0],c[1],29*.95,'#f892bf',.5,0)))}
   // スポットライト (本体のみ・ビームは drawBeams)
-  SPOTS.forEach(sp=>{const a=spotAng(sp,t);g.save();g.translate(sp[0],sp[1]);g.rotate(a);
-    g.save();g.translate(0,-8);g.rotate(Math.sin(t*9)*.02);g.restore();
-    rr(g,-12,-58,24,30,9);ink(g,'#f7a8cf',4,8);rr(g,-40,-34,80,68,28);ink(g,'#f7a8cf',4,8);g.beginPath();g.ellipse(0,36,36,11,0,0,7);g.save();g.shadowColor='#fff6b0';g.shadowBlur=14+beat*12;ink(g,'#fff6b8',4);g.restore();    g.restore()});
+  SPOTS.forEach(sp=>{const a=spotAng(sp,t);g.save();g.translate(sp[0],sp[1]);g.lineJoin='round';g.lineCap='round';
+    // 吊り金具 (回転しない): 上のステム + 半円のヨーク
+    g.beginPath();g.moveTo(0,-62);g.lineTo(0,-34);g.moveTo(-33,0);g.arc(0,0,33,Math.PI,0);
+    g.strokeStyle='#fff';g.lineWidth=13*SK;g.stroke();g.strokeStyle=PEN;g.lineWidth=9*SK;g.stroke();g.strokeStyle='#f28dbd';g.lineWidth=4.5*SK;g.stroke();
+    g.rotate(a);
+    // 本体: 後ろが丸く前に向かって広がる一体シルエット
+    const body=()=>{g.beginPath();g.moveTo(-14,-22);g.quadraticCurveTo(-14,-34,0,-34);g.quadraticCurveTo(14,-34,14,-22);g.lineTo(19,16);g.quadraticCurveTo(28,19,28,27);g.quadraticCurveTo(28,32,22,32);g.lineTo(-22,32);g.quadraticCurveTo(-28,32,-28,27);g.quadraticCurveTo(-28,19,-19,16);g.closePath()};
+    body();ink(g,'#f7a8cf',4,8);
+    g.save();body();g.clip();g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.moveTo(-9,-28);g.lineTo(-4,-28);g.lineTo(-9,24);g.lineTo(-15,24);g.closePath();g.fill();
+    g.strokeStyle='rgba(93,111,211,.35)';g.lineWidth=2*SK;[-14,-6].forEach(y=>{g.beginPath();g.moveTo(-10,y);g.lineTo(10,y);g.stroke()});g.restore();
+    // 前面のレンズ
+    g.beginPath();g.ellipse(0,31,23,6,0,0,7);g.save();g.shadowColor='#fff6b0';g.shadowBlur=14+beat*12;g.fillStyle='#fff6b8';g.fill();g.restore();g.lineWidth=3*SK;g.strokeStyle=PEN;g.stroke();
+    // 軸のピン
+    [-33,33].forEach(x=>{g.save();g.rotate(-a);g.beginPath();g.arc(x,0,5.5,0,7);g.restore();ink(g,'#fff',3)});
+    g.restore()});
   // 雲の看板
   g.save();g.translate(500,72);stk(g,()=>cloudPath(g,0,0,58),'#eef3ff','#7d97e3',{rim:16,lw:4,sx:3,sy:6,under:true});
   const L3=['オ','タ','マ'],C=['#c4ef7a','#f7a2c6','#fff1a1'];g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
