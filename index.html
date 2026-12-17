@@ -608,7 +608,7 @@ function drawBeams(g,L,t,beat){g.save();g.translate(L.x0,L.y0);g.scale(L.s,L.s);
     [[1.0,.28,0],[.72,.2,.12],[.48,.13,.24]].forEach(([wk,spread,al])=>{const hw0=8*wk,hw1=hw0+len*Math.tan(spread);
       const ex=mx+dx*len,ey=my+dy*len;const gr=g.createLinearGradient(mx,my,ex,ey);gr.addColorStop(0,`rgba(255,251,214,${.34+al})`);gr.addColorStop(.55,`rgba(255,251,222,${.14+al*.6})`);gr.addColorStop(1,'rgba(255,251,230,0)');
       g.fillStyle=gr;g.globalAlpha=.4+beat*.18;g.beginPath();g.moveTo(mx+px*hw0,my+py*hw0);g.lineTo(ex+px*hw1,ey+py*hw1);g.lineTo(ex-px*hw1,ey-py*hw1);g.lineTo(mx-px*hw0,my-py*hw0);g.closePath();g.fill()});
-    const fx=mx+dx*len,fy=505,pr=60+len*.2;const pool=g.createRadialGradient(fx,fy,0,fx,fy,pr);pool.addColorStop(0,'rgba(255,250,215,.55)');pool.addColorStop(1,'rgba(255,250,215,0)');g.globalAlpha=.8+beat*.2;g.fillStyle=pool;g.beginPath();g.ellipse(fx,fy,pr,pr*.25,0,0,7);g.fill()});
+    });
   g.restore()}
 function drawArchLive(g,L,t,beat){g.save();g.translate(L.x0,L.y0);g.scale(L.s,L.s);SK=lwk(L);
   // 電球
