@@ -206,6 +206,16 @@ body::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;opa
 #end.play #endTxt,#end.play #again{animation:fadeUp .5s ease 2.3s both}
 @keyframes fadeUp{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
 .tag.sticker{pointer-events:auto;cursor:default}
+
+/* タイトル画面の登場モーション */
+#start.intro #logoStart img{animation:titlePop .75s cubic-bezier(.3,1.6,.5,1) .05s both}
+#start.intro .pills .pp{animation:ppIn .6s cubic-bezier(.3,1.2,.5,1) .45s both}
+@keyframes ppIn{from{opacity:0;clip-path:inset(0 100% 0 0 round 99px)}to{opacity:1;clip-path:inset(0 0 0 0 round 99px)}}
+#start.intro .picks .pick{animation:pickIn .6s cubic-bezier(.3,1.5,.5,1) both}
+#start.intro .picks .pick:nth-child(1){animation-delay:.7s}#start.intro .picks .pick:nth-child(2){animation-delay:.82s}#start.intro .picks .pick:nth-child(3){animation-delay:.94s}
+@keyframes pickIn{from{opacity:0;translate:0 60px;scale:.7;rotate:-6deg}to{opacity:1;translate:0 0;scale:1;rotate:0deg}}
+#start.intro #go.off{animation:fadeUp .5s cubic-bezier(.3,1.4,.5,1) 1.25s both}
+#start.intro .keys{animation:fadeUp .5s ease 1.45s both}
 @keyframes thud{0%,100%{transform:rotate(-1.5deg)}40%{transform:rotate(-1.5deg) translateY(3px) scale(.99)}}
 .lyr .now .hum{display:inline-block;color:#fff;letter-spacing:.3em;animation:hum 1s ease-in-out infinite}
 .lyr .now .hum:nth-child(2){animation-delay:.15s}.lyr .now .hum:nth-child(3){animation-delay:.3s}
@@ -588,7 +598,7 @@ function drawStatic(L){const c=document.createElement('canvas');c.width=Math.rou
   // 飾り
   // スピーカー
   [[28,312],[852,312]].forEach(([x,y])=>{rr(g,x,y,120,166,14);ink(g,'#f7b4d4',4,9);rr(g,x+12,y+12,96,142,8);ink(g,'#fde6f0',4);
-    [[x+60,y+52,29],[x+60,y+117,29]].forEach(c=>{g.beginPath();g.arc(c[0],c[1],c[2],0,7);g.fillStyle='#f892bf';g.fill();g.lineWidth=4*SK;g.strokeStyle='#F6A2C5';g.stroke();drawSym(g,'okja',c[0],c[1],c[2]*.78,'#fde0ec',1,0)})});
+    });
   g.restore();return c}
 const SPOTS=[[92,118,1,0],[908,118,-1,1.9]];
 function spotAng(sp,t){return -sp[2]*(.62+Math.sin(t*1.15+sp[3])*.38)}
@@ -607,6 +617,8 @@ function drawArchLive(g,L,t,beat){g.save();g.translate(L.x0,L.y0);g.scale(L.s,L.
     for(let k=0;k<=n;k++){const d=tot*k/n;let i=cum.findIndex(c=>c>=d);if(i<0)i=P.length-1;pts.push(P[i])}window.__BULBS=pts}
   const k0=Math.floor(t/B);
   window.__BULBS.forEach(([x,y],k)=>{const on=playing?((k+k0)%3===0):k%2===0;g.save();if(on){g.shadowColor='#fff3a6';g.shadowBlur=16+beat*10}g.beginPath();g.arc(x,y,8.5,0,7);g.fillStyle=on?'#fff3a6':'#fff9d8';g.fill();g.lineWidth=4*SK;g.strokeStyle='#F6A2C5';g.stroke();g.restore();g.beginPath();g.arc(x-2.6,y-2.6,2.2,0,7);g.fillStyle='rgba(255,255,255,.95)';g.fill()});
+  // スピーカーの花: 拍に合わせて脈打つ
+  {const k=1+beat*.16;[[28,312],[852,312]].forEach(([x,y])=>[[x+60,y+52],[x+60,y+117]].forEach(c=>drawSym(g,'okja',c[0],c[1],29*.95*k,'#f892bf',1,0)))}
   // スポットライト (本体のみ・ビームは drawBeams)
   SPOTS.forEach(sp=>{const a=spotAng(sp,t);g.save();g.translate(sp[0],sp[1]);g.rotate(a);
     g.save();g.translate(0,-8);g.rotate(Math.sin(t*9)*.02);g.restore();
@@ -793,7 +805,8 @@ let paused=false,cdT=0;
 function pauseGame(){if(!playing||paused)return;paused=true;clearInterval(cdT);au.pause();held.fill(false);$('pz').hidden=false;$('pzcd').hidden=true;document.querySelector('.pzc').hidden=false}
 function resumeGame(){if(!paused)return;document.querySelector('.pzc').hidden=true;const cd=$('pzcd');let n=3;cd.hidden=false;cd.textContent=n;cd.style.animation='none';void cd.offsetWidth;cd.style.animation='';
   clearInterval(cdT);cdT=setInterval(()=>{n--;if(n>0){cd.textContent=n;cd.style.animation='none';void cd.offsetWidth;cd.style.animation=''}else{clearInterval(cdT);$('pz').hidden=true;paused=false;try{au.currentTime=Math.max(0,au.currentTime-1)}catch(e){}tryPlay()}},650)}
-function quitGame(){clearInterval(cdT);paused=false;playing=false;au.pause();$('pz').hidden=true;$('hwwrap').hidden=true;$('lyr').hidden=true;$('scorebox').hidden=true;$('pauseBtn').hidden=true;$('start').hidden=false}
+function playIntro(){const e=$('start');e.classList.remove('intro');void e.offsetWidth;e.classList.add('intro')}
+function quitGame(){clearInterval(cdT);paused=false;playing=false;au.pause();$('pz').hidden=true;$('hwwrap').hidden=true;$('lyr').hidden=true;$('scorebox').hidden=true;$('pauseBtn').hidden=true;$('start').hidden=false;playIntro()}
 $('pauseBtn').addEventListener('click',()=>paused?resumeGame():pauseGame());
 $('pzRes').addEventListener('click',resumeGame);
 $('pzRetry').addEventListener('click',()=>{clearInterval(cdT);paused=false;$('pz').hidden=true;startShow()});
@@ -841,7 +854,7 @@ function loop(){const np=performance.now();const dt=Math.min((np-lastP)/1000,.05
 }
 window.__otama={get notes(){return notes},get score(){return score},get cnt(){return cnt}};
 resize();
-document.fonts.load('80px "Mochiy Pop One"').then(()=>document.fonts.load('800 20px "Baloo 2"')).then(()=>document.fonts.load('900 20px "Zen Maru Gothic"')).then(()=>document.fonts.load('30px "Jua"')).catch(()=>{}).then(()=>{buildLetters();posterBG();setTimeout(fitSheet,30);drawBack();vban(-4.75,['nari','okja','sooni'],'#f7a2c6');vban(4.75,['sooni','okja','nari'],'#8fc7cd')});
+document.fonts.load('80px "Mochiy Pop One"').then(()=>document.fonts.load('800 20px "Baloo 2"')).then(()=>document.fonts.load('900 20px "Zen Maru Gothic"')).then(()=>document.fonts.load('30px "Jua"')).catch(()=>{}).then(()=>{buildLetters();playIntro();posterBG();setTimeout(fitSheet,30);drawBack();vban(-4.75,['nari','okja','sooni'],'#f7a2c6');vban(4.75,['sooni','okja','nari'],'#8fc7cd')});
 loop();
 }
 </script>
